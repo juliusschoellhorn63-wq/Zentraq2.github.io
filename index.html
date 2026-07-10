@@ -21,6 +21,7 @@
       </nav>
       <div class="header-actions">
         <a href="#events" class="btn btn-ghost">Events finden</a>
+        <div id="authArea"></div>
         <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -56,7 +57,7 @@
             <p class="eyebrow">Live gerade angesagt</p>
             <h2 id="eventsTitle">Trending Events</h2>
           </div>
-          <button class="btn btn-ghost" id="resetFilter" hidden>Alle Städte anzeigen</button>
+          <div class="active-filters" id="activeFilters"></div>
         </div>
         <div class="events-grid" id="eventsGrid"></div>
       </div>
@@ -66,14 +67,8 @@
       <div class="container">
         <p class="eyebrow">Finde deinen Vibe</p>
         <h2>Kategorien</h2>
-        <div class="category-grid">
-          <div class="category-card"><span class="cat-emoji">🪩</span><h3>Club</h3><p>Die angesagtesten Floors deiner Stadt.</p></div>
-          <div class="category-card"><span class="cat-emoji">🏭</span><h3>Warehouse</h3><p>Rohe Locations, harte Beats.</p></div>
-          <div class="category-card"><span class="cat-emoji">🎪</span><h3>Festival</h3><p>Mehrtägig, mehr Bühnen, mehr Energie.</p></div>
-          <div class="category-card"><span class="cat-emoji">🎤</span><h3>Konzert</h3><p>Live-Acts zum Mitsingen.</p></div>
-          <div class="category-card"><span class="cat-emoji">🕳️</span><h3>Underground</h3><p>Geheimtipps abseits vom Mainstream.</p></div>
-          <div class="category-card"><span class="cat-emoji">🌆</span><h3>Rooftop</h3><p>Sonnenuntergang, Skyline, Sound.</p></div>
-        </div>
+        <p class="section-hint">Klick eine Kategorie an, um passende Events zu filtern.</p>
+        <div class="category-grid" id="categoryGrid"></div>
       </div>
     </section>
 
@@ -147,6 +142,7 @@
     </div>
   </footer>
 
+  <div id="modalRoot"></div>
   <script src="script.js"></script>
 </body>
 </html>
