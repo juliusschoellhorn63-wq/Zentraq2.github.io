@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nightlive – Finde die besten Events in deiner Stadt</title>
+  <meta name="description" content="Nightlive zeigt dir Clubs, Partys, Festivals und Konzerte in deiner Stadt. Stadt wählen, Event finden, dabei sein." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌃</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">NIGHT<span>LIVE</span></a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#events">Events</a>
+        <a href="#cities">Städte</a>
+        <a href="#categories">Kategorien</a>
+        <a href="#how">So funktioniert's</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#events" class="btn btn-ghost">Events finden</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow">Nightlife trifft Technologie</p>
+        <h1>Dein Nightlife.<br>Deine Stadt.<br><span class="gradient-text">Jetzt live.</span></h1>
+        <p class="hero-sub">Clubs, Underground-Partys, Festivals und Konzerte – such deine Stadt und finde raus, was heute Nacht wirklich abgeht.</p>
+
+        <form class="search-box" id="searchForm" role="search">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" class="icon-pin"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.4 7 11.5 7.3 11.8.4.3.9.3 1.3 0 .4-.3 7.4-6.4 7.4-11.8 0-4.4-3.6-8-8-8Zm0 10.8a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z"/></svg>
+            <input type="text" id="citySearch" placeholder="Stadt eingeben – z. B. Berlin, Hamburg, Köln…" autocomplete="off" />
+            <div class="suggestions" id="suggestions"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Events zeigen</button>
+        </form>
+
+        <div class="city-chips" id="cityChips"></div>
+      </div>
+    </section>
+
+    <section class="section" id="events">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Live gerade angesagt</p>
+            <h2 id="eventsTitle">Trending Events</h2>
+          </div>
+          <button class="btn btn-ghost" id="resetFilter" hidden>Alle Städte anzeigen</button>
+        </div>
+        <div class="events-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="categories">
+      <div class="container">
+        <p class="eyebrow">Finde deinen Vibe</p>
+        <h2>Kategorien</h2>
+        <div class="category-grid">
+          <div class="category-card"><span class="cat-emoji">🪩</span><h3>Club</h3><p>Die angesagtesten Floors deiner Stadt.</p></div>
+          <div class="category-card"><span class="cat-emoji">🏭</span><h3>Warehouse</h3><p>Rohe Locations, harte Beats.</p></div>
+          <div class="category-card"><span class="cat-emoji">🎪</span><h3>Festival</h3><p>Mehrtägig, mehr Bühnen, mehr Energie.</p></div>
+          <div class="category-card"><span class="cat-emoji">🎤</span><h3>Konzert</h3><p>Live-Acts zum Mitsingen.</p></div>
+          <div class="category-card"><span class="cat-emoji">🕳️</span><h3>Underground</h3><p>Geheimtipps abseits vom Mainstream.</p></div>
+          <div class="category-card"><span class="cat-emoji">🌆</span><h3>Rooftop</h3><p>Sonnenuntergang, Skyline, Sound.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cities">
+      <div class="container">
+        <p class="eyebrow">Überall dabei</p>
+        <h2>In deiner Stadt unterwegs</h2>
+        <div class="cities-grid" id="citiesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="how">
+      <div class="container">
+        <p class="eyebrow">In 3 Schritten</p>
+        <h2>So funktioniert's</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Stadt wählen</h3>
+            <p>Gib deine Stadt ein oder wähle sie aus unseren Vorschlägen.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Event entdecken</h3>
+            <p>Durchstöbere Clubs, Festivals und Geheimtipps in deiner Nähe.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Dabei sein</h3>
+            <p>Details checken, Location finden und den Abend genießen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-inner">
+        <h2>Verpasse keine Nacht mehr.</h2>
+        <p>Trag dich ein und bekomm die heißesten Events deiner Stadt direkt zugeschickt.</p>
+        <form class="newsletter" id="newsletterForm">
+          <input type="email" placeholder="deine@email.de" required />
+          <button type="submit" class="btn btn-primary">Benachrichtigen</button>
+        </form>
+        <p class="newsletter-note" id="newsletterNote"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#top" class="logo">NIGHT<span>LIVE</span></a>
+        <p>Die Plattform für alle, die wissen wollen, was heute Nacht los ist.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Plattform</h4>
+          <a href="#events">Events</a>
+          <a href="#cities">Städte</a>
+          <a href="#categories">Kategorien</a>
+        </div>
+        <div>
+          <h4>Für Veranstalter</h4>
+          <a href="#">Event eintragen</a>
+          <a href="#">Kontakt</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Nightlive. Alle Rechte vorbehalten.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
